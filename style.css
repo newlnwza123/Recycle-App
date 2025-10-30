@@ -1,0 +1,142 @@
+/* เบส */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0fdf4;
+    color: #333;
+}
+
+/* header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: linear-gradient(90deg,#2ecc71,#27ae60);
+    color: #fff;
+}
+.header-left h1 { margin: 0; font-size: 20px; }
+.subtitle { margin: 2px 0 0 0; font-size: 12px; opacity: 0.95; }
+
+.header-right button {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: none;
+    background-color: rgba(255,255,255,0.15);
+    color: #fff;
+    cursor: pointer;
+}
+
+/* nav */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background-color: #27ae60;
+    padding: 10px;
+}
+nav button {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    background-color: #2ecc71;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+nav button:hover { transform: translateY(-2px); }
+
+/* main sections */
+main { padding: 18px; max-width: 900px; margin: 0 auto; }
+section { display: none; animation: fadeIn 0.35s ease; }
+section.active { display: block; }
+
+.tip {
+    background-color: #d4efdf;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+.card {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(39,174,96,0.08);
+}
+.hidden { display: none; }
+
+input[type="text"], input[type="password"] {
+    padding: 10px;
+    width: calc(100% - 22px);
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+
+button { padding: 10px 14px; border-radius: 10px; border: none; cursor: pointer; background-color: #27ae60; color: white; font-weight: 600; }
+button:hover { transform: translateY(-2px); }
+
+/* activity list */
+#activityList { list-style: none; padding-left: 0; margin-top: 12px; }
+#activityList li { background: #f7fdf8; margin-bottom: 8px; padding: 10px; border-radius: 8px; }
+
+/* login */
+.login-section { display: block; }
+.login-card {
+    max-width: 420px;
+    margin: 12px auto;
+    padding: 16px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+.login-card h2 { margin-top: 0; }
+.small { font-size: 13px; color: #555; }
+.muted { color: #888; margin-top: 8px; }
+
+/* notice */
+.notice { background: #fff8e5; padding: 12px; border-radius: 10px; margin-bottom: 12px; }
+
+/* footer */
+footer { text-align: center; padding: 16px; background: linear-gradient(90deg,#2ecc71,#27ae60); color: white; margin-top: 20px; }
+
+/* animation */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: translateY(0); } }
+
+/* mobile friendly */
+@media (max-width:600px) {
+    header { flex-direction: column; gap: 8px; text-align: center; }
+    nav { padding: 8px; }
+    main { padding: 12px; }
+}
+/* popup login */
+.popup {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.popup-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    width: 320px;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease;
+}
+.close-btn {
+    position: absolute;
+    top: 8px; right: 12px;
+    font-size: 22px;
+    cursor: pointer;
+    color: #333;
+}
+.popup.hidden { display: none; }

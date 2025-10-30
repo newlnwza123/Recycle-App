@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Recycle App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>🌱 Recycle App</h1>
+            <p class="subtitle">ส่งเสริมการรีไซเคิลอย่างสนุกและง่าย</p>
+        </div>
+        <div class="header-right" id="userArea">
+            <button id="btnOpenLogin" onclick="openLoginPopup()">ล็อกอิน / สมัคร</button>
+        </div>
+    </header>
+
+    <nav>
+        <button onclick="showSection('tips')">เคล็ดลับ</button>
+        <button onclick="showSection('activity')">บันทึกกิจกรรม</button>
+        <button onclick="showSection('stats')">สถิติ</button>
+        <button onclick="showSection('news')">ข่าวสาร</button>
+    </nav>
+
+    <main>
+        <section id="tips" class="active">
+            <h2>เคล็ดลับรีไซเคิล</h2>
+            <div class="tip"><h3>พลาสติก</h3><p>ล้างให้สะอาด แยกประเภท บีบแบนก่อนทิ้ง</p></div>
+            <div class="tip"><h3>กระดาษ</h3><p>แยกขยะเปียก และนำไปรีไซเคิลได้</p></div>
+            <div class="tip"><h3>แก้ว</h3><p>ล้างให้สะอาด นำขวดมาใช้ซ้ำ</p></div>
+        </section>
+
+        <section id="activity">
+            <h2>บันทึกกิจกรรม</h2>
+            <div id="loggedOutNotice" class="notice">
+                คุณยังไม่ได้ล็อกอิน — <button onclick="openLoginPopup()">ล็อกอิน / สมัคร</button> เพื่อบันทึกกิจกรรมของคุณ
+            </div>
+            <div id="activityForm" class="card hidden">
+                <input type="text" id="activityInput" placeholder="บันทึกกิจกรรม เช่น แยกขวดพลาสติก 2 ขวด">
+                <button onclick="addActivity()">บันทึก</button>
+            </div>
+            <ul id="activityList"></ul>
+        </section>
+
+        <section id="stats">
+            <h2>สถิติของฉัน</h2>
+            <div id="statsLoggedOut" class="notice">กรุณาล็อกอินเพื่อดูสถิติของคุณ</div>
+            <div id="statsCard" class="card hidden">
+                <p>ผู้ใช้: <strong id="statsUser">-</strong></p>
+                <p>จำนวนกิจกรรมที่บันทึก: <span id="activityCount">0</span></p>
+            </div>
+        </section>
+
+        <section id="news">
+            <h2>ข่าวสารสิ่งแวดล้อม</h2>
+            <ul>
+                <li>📰 การรีไซเคิลช่วยลดขยะในทะเลได้ถึง 30%</li>
+                <li>📰 โครงการ Green DIY ใช้ขยะให้เกิดประโยชน์</li>
+                <li>📰 ลดใช้พลาสติก = ประหยัดพลังงานมากขึ้น</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Recycle App | สร้างโดย Nakarin</p>
+    </footer>
+
+    <!-- Popup ล็อกอิน -->
+    <div id="loginPopup" class="popup hidden">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closeLoginPopup()">×</span>
+            <h2 id="loginTitle">ล็อกอิน</h2>
+            <div id="loginForm">
+                <input type="text" id="loginUsername" placeholder="ชื่อผู้ใช้">
+                <input type="password" id="loginPassword" placeholder="รหัสผ่าน">
+                <button onclick="loginUser()">ล็อกอิน</button>
+                <p class="small">ยังไม่มีบัญชี? <a href="#" onclick="showRegister()">สมัครที่นี่</a></p>
+            </div>
+            <div id="registerForm" class="hidden">
+                <input type="text" id="regUsername" placeholder="ชื่อผู้ใช้">
+                <input type="password" id="regPassword" placeholder="รหัสผ่าน">
+                <input type="password" id="regPassword2" placeholder="ยืนยันรหัสผ่าน">
+                <button onclick="registerUser()">สมัคร</button>
+                <p class="small">มีบัญชีแล้ว? <a href="#" onclick="showLogin()">กลับไปล็อกอิน</a></p>
+            </div>
+            <div id="loginMsg" class="small muted"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
